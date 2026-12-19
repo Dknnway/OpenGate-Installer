@@ -7,6 +7,8 @@ jobs:
     container: ps2dev/ps2dev:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install build tools
+        run: apk add --no-cache make bash git python3 py3-pip 
       - name: Build loader
         run: |
           export GSKIT=$PS2DEV/gsKit
