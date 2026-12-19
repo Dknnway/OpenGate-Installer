@@ -284,6 +284,7 @@ int main(void) {
     /* FIX6 wrote and executed KSEG0 without entering kernel mode first.
      * That can fault before the SetDma hook is installed. Also avoid
      * overwriting an occupied BIOS area. */
+#if 0
     void *orig_dma = GetSyscallHandler(0x77);
     /* 0x76 = sceSifDmaStat.  (0x78 is sceSifSetDChain: returns no status,
      * so BLINK4 spun forever in the hook -> black screen.) */
@@ -315,7 +316,7 @@ int main(void) {
             if (oldintr) EIntr();
         }
     }
-
+#endif
     mcReset();
     SifLoadFileExit();
     SifExitRpc(); SifExitCmd(); FlushCache(0); FlushCache(2);
