@@ -1,0 +1,26 @@
+name: Build OpenGate test
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ps2dev/ps2dev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build loader
+        run: |
+          export GSKIT=$PS2DEV/gsKit
+          make -C loader
+          mips64r5900el-ps2-elf-objcopy -O binary loader/mc0_loader.elf loader/mc0_loader.bin
+      - name: Regenerate embedded loader asset
+        run: python3 tools/regen_loader_asset.py loader/mc0_loader.bin
+      - name: Build IOP module
+        run: make -C iop
+      - name: Build installer
+        run: |
+          export GSKIT=$PS2DEV/gsKit
+          make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OPENGATE_INSTALLER_test
+          path: OPENGATE_INSTALLER.ELF
