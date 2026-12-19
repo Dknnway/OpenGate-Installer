@@ -108,7 +108,7 @@ static inline void restore_ee_mode(u32 status) {
     set_mips_cop_reg(0, COP0_REG_Status, status);
     EE_SYNCP();
 }
-
+#if 0
 static int resident_area_is_empty(void) {
     volatile const u32 *p = (volatile const u32 *)RESIDENT_BASE;
     for (unsigned i = 0; i < (0x40u + size_resident_hook + 3u) / 4u; i++) {
@@ -116,7 +116,7 @@ static int resident_area_is_empty(void) {
     }
     return 1;
 }
-
+#endif
 /* BLINK3: scan all of IOP RAM, then keep only matches inside the text of a
  * module on the live IOP module list.
  * Hardware history (30.11.2026):
